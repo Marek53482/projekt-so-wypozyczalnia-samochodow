@@ -46,5 +46,3 @@ Na polecenie Kierownika (sygnał 2) rezerwacja przestaje działać – klienci w
 Na polecenie Kierownika (sygnał 3) wszyscy klienci mają jak najszybciej zwrócić pojazd.
 
 Napisz procedury Kierownik, Rezerwacja, Kasa, Pracownik obsługi i Klient symulujące działanie wypożyczalni. Raport z przebiegu symulacji (logi) zapisać w pliku (plikach) tekstowym.
-
-Link do repozytorium na GitHubie: https://github.com/Marek53482/projekt-so-wypozyczalnia-samochodow
