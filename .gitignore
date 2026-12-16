@@ -1,0 +1,8 @@
+# katalogi budowania (CMake / CLion)
+build/
+cmake-build-*/
+# ustawienia IDE
+.idea/
+# logi symulacji
+logs/
+*.log
