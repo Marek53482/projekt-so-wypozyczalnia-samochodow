@@ -3,5 +3,5 @@
 
 int main() {
     std::cout << "Wypozyczalnia - test srodowiska\n";
-    std::cout << "PID procesu: " << getpid() <<", PID rodzica: " << getpid() << "\n";
+    std::cout << "PID procesu: " << getpid() <<", PID rodzica: " << getppid() << "\n";
 }
