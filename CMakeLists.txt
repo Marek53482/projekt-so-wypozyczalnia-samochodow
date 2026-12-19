@@ -15,6 +15,11 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
 find_package(Threads REQUIRED)
 
+add_library(wspolne STATIC
+        src/bledy.cpp
+)
+target_include_directories(wspolne PUBLIC ${PROJECT_SOURCE_DIR}/include)
+target_link_libraries(wspolne PUBLIC Threads::Threads)
+
 add_executable(wypozyczalnia src/main.cpp)
-target_include_directories(wypozyczalnia PRIVATE ${PROJECT_SOURCE_DIR}/include)
-target_link_libraries(wypozyczalnia PRIVATE Threads::Threads)
+target_link_libraries(wypozyczalnia PRIVATE wspolne)
