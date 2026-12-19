@@ -60,3 +60,40 @@ Kierunki komunikacji (zawsze w jedną stronę):
 - Graf oczekiwania jest acykliczny (kasa i rezerwacja nie czekają na nikogo), więc
   w komunikacji komunikatami nie może dojść do zakleszczenia.
 - Sprzątanie: shmctl/semctl/msgctl(IPC_RMID), unlink FIFO i pliku klucza.
+
+## 3. Czas symulacji
+
+- Skala: parametr „ms na 1 godzinę symulacji”; moment startu zapisany w pamięci dzielonej,
+  każdy proces sam wylicza bieżącą godzinę.
+- Jazda klienta i sprzątanie auta = nanosleep() na losowy czas (brak busy waiting);
+  sygnał przerywa nanosleep() (EINTR), co wykorzystuje sygnał 3.
+- Wypożyczenie maks. 24 h, rezerwacja maks. 23 h czasu symulacji.
+- Koniec dnia: generator przestaje tworzyć klientów, klienci oddają auta,
+  proces startowy kończy pozostałe procesy (SIGTERM, wait()) i usuwa IPC.
+
+## 4. Sygnały
+
+| Polecenie | Sygnał | Odbiorca | Reakcja |
+|---|---|---|---|
+| Kierownik: 1 Wx | SIGUSR1 | pracownik punktu Wx | punkt zamknięty, klienci kierowani do innego punktu |
+| Kierownik: 2 | SIGUSR2 | rezerwacja | rezerwacje wyłączone |
+| Kierownik: 3 | SIGUSR1 | grupa procesów klientów (kill(-pgid)) | natychmiastowy zwrot aut |
+| Ctrl+C | SIGINT | proces startowy (dzieci ignorują) | łagodne zakończenie i sprzątanie IPC |
+| – | SIGTERM | każdy proces | porządne zakończenie |
+
+- PID-y odbiorców zapisane w pamięci dzielonej przy starcie procesów.
+- Handlery (sigaction) tylko ustawiają flagi volatile sig_atomic_t; reakcja w pętli głównej.
+- Sygnały 1/2/3 ustawiają też flagi w pamięci dzielonej (stan trwały, widoczny dla wszystkich).
+
+## 5. Plan testów
+
+| Nr | Test | Oczekiwany wynik | Weryfikacja |
+|---|---|---|---|
+| T1 | Duża liczba klientów, szybka skala czasu | limit procesów nieprzekroczony, brak zombie, auto nigdy nie wydane dwóm klientom | ps, logi |
+| T2 | Minimalna flota (K = 1) | brak zakleszczenia, każdy klient kończy (auto, przekierowanie lub odmowa) | logi |
+| T3 | Sygnał 1 w trakcie | brak wypożyczeń/zwrotów w zamkniętym punkcie po sygnale, auta nie giną | logi |
+| T4 | Sygnał 2 w trakcie | brak nowych rezerwacji po sygnale | logi |
+| T5 | Sygnał 3 w trakcie | po chwili 0 aut wypożyczonych | logi |
+| T6 | Zakończenie normalne i Ctrl+C | brak struktur IPC, procesów, FIFO i pliku klucza | ipcs, ps, ls |
+
+Niezmienniki: stała liczba aut; na końcu suma zablokowanych kaucji = 0.
