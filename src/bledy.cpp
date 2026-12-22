@@ -20,6 +20,6 @@ void zglos_blad(const std::string &funkcja) {
 }
 
 int obsluz_wyjatek(const std::exception& e) {
-    std::cerr << "[PID " << getpid() << "] Blad krytyczny" << e.what() << "\n"; // std::cerr - standardowe wyjscie bledow
+    std::cerr << "[PID " << getpid() << "] Blad krytyczny: " << e.what() << "\n"; // std::cerr - standardowe wyjscie bledow
     return EXIT_FAILURE;
 }

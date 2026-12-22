@@ -1,8 +1,6 @@
 #ifndef PROJEKT_SO_WYPOZYCZALNIA_SAMOCHODOW_BLEDY_H
 #define PROJEKT_SO_WYPOZYCZALNIA_SAMOCHODOW_BLEDY_H
 
-#pragma once
-
 #include <exception>
 #include <string>
 #include <system_error>
