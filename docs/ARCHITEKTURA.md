@@ -38,7 +38,8 @@ Proces startowy nie prowadzi symulacji (brak centralizacji, wymaganie 4.1g).
 |---|---|---|---|
 | Pamięć dzielona | 'S' | flota aut, stan punktów W1–W5, flagi sygnałów 1/2/3, liczniki | pracownicy, rezerwacja, kierownik, wypozyczalnia |
 | Semafor SEM_STAN (mutex, 1) | 'M' | wyłączny dostęp do pamięci dzielonej | wszyscy używający pamięci dzielonej |
-| Kolejka zgłoszeń | 'Z' | mtype = adresat: 1–5 pracownik W1–W5, 6 rezerwacja, 7 kasa | klient, pracownik |
+| Kolejka zgłoszeń | 'Z' | mtype = numer punktu: 1–5 pracownik W1–W5 | klient → pracownik |
+| Kolejka usług | 'U' | mtype = adresat: 6 rezerwacja, 7 kasa | klient, pracownik → rezerwacja, kasa |
 | Kolejka odpowiedzi | 'O' | mtype = PID pytającego | rezerwacja, kasa, pracownik, klient |
 | FIFO logów | – | jedna linia logu = jeden write() (≤ PIPE_BUF, zapis atomowy) | wszyscy → logger |
 | Mutex + zmienna warunkowa (pthread) | – | lista aut do sprzątania w procesie pracownika | wątki pracownika |
@@ -56,9 +57,10 @@ Kierunki komunikacji (zawsze w jedną stronę):
 - Brak busy waiting: procesy czekają w msgrcv(), semop(), read() z FIFO, pthread_cond_wait().
 - Jeden mutex na całą flotę: przekierowanie do innego punktu zmienia dwa punkty naraz,
   osobne zamki na punkt groziłyby zakleszczeniem.
-- Osobna kolejka odpowiedzi: zapchanie kolejki zgłoszeń nie blokuje wysyłania odpowiedzi.
-- Graf oczekiwania jest acykliczny (kasa i rezerwacja nie czekają na nikogo), więc
-  w komunikacji komunikatami nie może dojść do zakleszczenia.
+- Trzy kolejki zamiast jednej: pełna kolejka zgłoszeń nie może zablokować pracownika,
+  który pyta kasę lub rezerwację (kolejka usług) albo odpowiada klientowi (kolejka odpowiedzi).
+- Kasa i rezerwacja nie wysyłają pytań do innych procesów, więc zawsze opróżniają kolejkę usług.
+  Nie powstaje cykl oczekiwania, czyli warunek konieczny zakleszczenia.
 - Sprzątanie: shmctl/semctl/msgctl(IPC_RMID), unlink FIFO i pliku klucza.
 
 ## 3. Czas symulacji
