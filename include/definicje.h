@@ -17,6 +17,7 @@ constexpr int MAX_AUT = LICZBA_PUNKTOW * LICZBA_KLAS * MAX_AUT_KLASY_W_PUNKCIE;
 constexpr int MAX_OSOB_W_GRUPIE = 9;
 constexpr int MAX_GODZIN_WYPOZYCZENIA = 24;
 constexpr int MAX_GODZIN_REZERWACJI = 23;
+constexpr int PRAWA_IPC = 0600; // odczyt i zapis tylko dla wlasciciela
 
 /*
  * klasa wyzsza - wieksza wartosc
