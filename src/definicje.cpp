@@ -7,7 +7,7 @@ const OpisKlasy& opis_klasy(KlasaAuta klasa) {
 const char *nazwa_stanu(StanAuta stan) {
     switch (stan) {
         case StanAuta::DOSTEPNE: return "dostepne";
-        case StanAuta::ZAREZERWOWANE: return "zerowowane";
+        case StanAuta::ZAREZERWOWANE: return "zarezerwowane";
         case StanAuta::WYPOZYCZONE: return "wypozyczone";
         case StanAuta::SPRZATANE: return "sprzatane";
         case StanAuta::USZKODZONE: return "uszkodzone";

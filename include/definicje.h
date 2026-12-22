@@ -38,7 +38,7 @@ struct OpisKlasy {
 inline constexpr std::array<OpisKlasy, LICZBA_KLAS> KLASY = {{
     {"A", 4, 15, false},
     {"B", 5, 15, false},
-    {"A", 5, 10, false},
+    {"C", 5, 10, false},
     {"D", 5, 10, true},
     {"SUV", 5, 8, false},
     {"VAN", 9, 4, false}
