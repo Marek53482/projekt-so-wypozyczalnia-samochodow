@@ -17,6 +17,17 @@ constexpr int MAX_AUT = LICZBA_PUNKTOW * LICZBA_KLAS * MAX_AUT_KLASY_W_PUNKCIE;
 constexpr int MAX_OSOB_W_GRUPIE = 9;
 constexpr int MAX_GODZIN_WYPOZYCZENIA = 24;
 constexpr int MAX_GODZIN_REZERWACJI = 23;
+
+/*
+ * dane do ftok()
+ * z pliku i znaku powstaje klucz IPC
+ */
+constexpr const char* PLIK_KLUCZA = "wypozyczalnia.key";
+constexpr int ZNAK_PAMIECI = 'S';
+constexpr int ZNAK_SEMAFOROW = 'M';
+constexpr int ZNAK_KOLEJKI_ZGLOSZEN = 'Z';
+constexpr int ZNAK_KOLEJKI_USLUG = 'U';
+constexpr int ZNAK_KOLEJKI_ODPOWIEDZI = 'O';
 constexpr int PRAWA_IPC = 0600; // odczyt i zapis tylko dla wlasciciela
 
 /*
