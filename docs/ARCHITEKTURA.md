@@ -51,6 +51,19 @@ Kierunki komunikacji (zawsze w jedną stronę):
     pracownik -> kasa
     pracownik -> rezerwacja
 
+### Komunikaty
+
+| Struktura | Kolejka | Rodzaje |
+|---|---|---|
+| Zgloszenie | 'Z' | wypożyczenie, zwrot |
+| Usluga | 'U' | rezerwacja: zarezerwuj, anuluj, znajdź inny punkt, wskaż punkt zwrotu; kasa: zablokuj kaucję, rozlicz zwrot |
+| Odpowiedz | 'O' | ok, kierowca odrzucony, brak aut, auto w innym punkcie, punkt zamknięty, rezerwacje wyłączone |
+
+- Proces nigdy nie czeka na kolejkę, trzymając semafor SEM_STAN: zajmuje semafor,
+  zmienia stan, zwalnia semafor i dopiero wtedy wysyła lub odbiera komunikat.
+- Kto wysłał pytanie, ten zawsze odbiera odpowiedź. Nieodebrane odpowiedzi zapchałyby kolejkę.
+
+
 ### Założenia
 - Klucze: ftok("wypozyczalnia.key", litera); plik tworzy proces startowy (creat), na końcu unlink.
 - Tworzenie: IPC_CREAT | IPC_EXCL | 0600 (tylko właściciel; błąd, jeśli struktura już istnieje).
