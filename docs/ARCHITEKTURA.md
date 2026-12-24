@@ -112,3 +112,21 @@ Kierunki komunikacji (zawsze w jedną stronę):
 | T6 | Zakończenie normalne i Ctrl+C | brak struktur IPC, procesów, FIFO i pliku klucza | ipcs, ps, ls |
 
 Niezmienniki: stała liczba aut; na końcu suma zablokowanych kaucji = 0.
+
+
+## 6. Parametry uruchomienia
+
+Postać: `./wypozyczalnia nazwa=wartosc ...`, kolejność dowolna, pominięte mają wartość domyślną.
+
+| Nazwa | Zakres | Domyślnie | Znaczenie |
+|---|---|---|---|
+| klienci | 1–100000 | 100 | liczba klientów w ciągu dnia |
+| jednoczesnie | 1–100000 | 50 | ilu klientów może działać naraz |
+| godziny | 1–24 | 24 | długość dnia |
+| ms | 10–60000 | 500 | ile milisekund trwa godzina symulacji |
+| K1–K6 | 0–25 | 15, 15, 10, 10, 8, 4 | limity aut klas A, B, C, D, SUV, VAN |
+
+- Dane są sprawdzane przed utworzeniem procesów i struktur IPC. Błąd kończy program
+  komunikatem i instrukcją użycia (wyjątek BladDanych).
+- Liczba klientów działających naraz jest porównywana z limitem procesów użytkownika
+  (getrlimit), pomniejszonym o procesy i wątki, które już działają.
