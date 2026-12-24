@@ -1,45 +1,27 @@
-#include <fcntl.h> // open(), O_RDONLY
 #include <iostream>
-#include <unistd.h> // getpid(), getppid()
+#include <cstdlib> // EXIT_FAILURE
 
 #include "../include/bledy.h"
 #include "../include/definicje.h"
-#include "../include/stan.h"
-#include "../include/komunikaty.h"
+#include "../include/parametry.h"
 
-int main() {
+int main(int argc, char* argv[]) {
     try {
-        // klient chce auto klasy B w punkcie W3 na 5 godzin
-        Zgloszenie prosba{};
-        prosba.mtype = typ_pracownika(2);
-        prosba.rodzaj = RodzajZgloszenia::WYPOZYCZENIE;
-        prosba.klient = getpid();
-        prosba.id_auta = BRAK_AUTA;
-        prosba.zamowienie.klasa = KlasaAuta::B;
-        prosba.zamowienie.liczba_osob = 3;
-        prosba.zamowienie.godziny = 5;
-        prosba.zamowienie.kierowca = Kierowca{30, 24, true, true};
+        const Parametry p = wczytaj_parametry(argc, argv);
+        sprawdz_limit_procesow(p.jednoczesnie);
 
-        // pracownik odpowiada: auta nie ma tutaj, ale czeka w W5
-        Odpowiedz odpowiedz{};
-        odpowiedz.mtype = prosba.klient;
-        odpowiedz.wynik = Wynik::INNY_PUNKT;
-        odpowiedz.id_auta = 7;
-        odpowiedz.punkt = PUNKT_LOTNISKO;
-
-        std::cout << "Prosba: mtype " << prosba.mtype
-                  << ", klasa " << opis_klasy(prosba.zamowienie.klasa).nazwa
-                  << ", godzin " << prosba.zamowienie.godziny << '\n';
-        std::cout << "Odpowiedz: " << nazwa_wyniku(odpowiedz.wynik)
-                  << ", auto " << odpowiedz.id_auta
-                  << ", punkt " << nazwa_punktu(odpowiedz.punkt) << '\n';
-        std::cout << "Adresat odpowiedzi to ja: "
-                  << (odpowiedz.mtype == getpid() ? "tak" : "nie") << '\n';
-
-        std::cout << "Tresc zgloszenia: " << rozmiar_tresci<Zgloszenie>() << " B\n";
-        std::cout << "Tresc uslugi: " << rozmiar_tresci<Usluga>() << " B\n";
-        std::cout << "Tresc odpowiedzi: " << rozmiar_tresci<Odpowiedz>() << " B\n";
+        std::cout << "Klienci: " << p.klienci << ", jednoczesnie: " << p.jednoczesnie << '\n';
+        std::cout << "Dzien: " << p.godziny << " h, godzina trwa " << p.ms << " ms\n";
+        std::cout << "Limity aut:";
+        for (int i = 0; i < LICZBA_KLAS; ++i) {
+            std::cout << ' ' << KLASY.at(i).nazwa << '=' << p.limity.at(i);
+        }
+        std::cout << '\n';
         return 0;
+    } catch (const BladDanych& e) {
+        std::cerr << "Niepoprawne dane: " << e.what() << '\n';
+        wypisz_uzycie();
+        return EXIT_FAILURE;
     } catch (const std::exception& e) {
         return obsluz_wyjatek(e);
     }

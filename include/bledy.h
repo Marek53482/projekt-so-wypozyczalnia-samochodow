@@ -2,6 +2,7 @@
 #define PROJEKT_SO_WYPOZYCZALNIA_SAMOCHODOW_BLEDY_H
 
 #include <exception>
+#include <stdexcept>
 #include <string>
 #include <system_error>
 
@@ -13,6 +14,16 @@
 class BladSystemowy : public std::system_error {
     public:
         BladSystemowy(const std::string& funkcja, int kod_errno);
+};
+
+/*
+ * wyjatek zglaszany gdy zostana podane nieprawidlowe dane
+ * errno nie ma znaczenia
+ * wazny jest opis bledu
+ */
+class BladDanych : public std::invalid_argument {
+    public:
+        using std::invalid_argument::invalid_argument;
 };
 
 /*

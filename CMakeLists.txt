@@ -20,6 +20,7 @@ add_library(wspolne STATIC
         src/definicje.cpp
         src/stan.cpp
         src/komunikaty.cpp
+        src/parametry.cpp
 )
 target_include_directories(wspolne PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_link_libraries(wspolne PUBLIC Threads::Threads)
