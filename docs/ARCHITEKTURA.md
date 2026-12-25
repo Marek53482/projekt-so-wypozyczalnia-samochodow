@@ -113,7 +113,6 @@ Kierunki komunikacji (zawsze w jedną stronę):
 
 Niezmienniki: stała liczba aut; na końcu suma zablokowanych kaucji = 0.
 
-
 ## 6. Parametry uruchomienia
 
 Postać: `./wypozyczalnia nazwa=wartosc ...`, kolejność dowolna, pominięte mają wartość domyślną.
@@ -130,3 +129,15 @@ Postać: `./wypozyczalnia nazwa=wartosc ...`, kolejność dowolna, pominięte ma
   komunikatem i instrukcją użycia (wyjątek BladDanych).
 - Liczba klientów działających naraz jest porównywana z limitem procesów użytkownika
   (getrlimit), pomniejszonym o procesy i wątki, które już działają.
+
+## 7. Logi
+
+Format linii: `[godzina symulacji] NAZWA PID: tekst`, np. `[05:32] PRACOWNIK W3 4310: wydano auto 12`.
+Przed startem dnia zamiast godziny jest `--:--`.
+
+- Procesy wywołują zapisz_log(), które wysyła całą linię jednym write() do FIFO.
+  Linie są krótsze niż PIPE_BUF, więc zapis jest niepodzielny.
+- Logger przepisuje dane do pliku wypozyczalnia.log bez zmian, a na terminalu koloruje linie
+  według nazwy procesu.
+- Logger kończy się, gdy wszystkie procesy zamkną FIFO (read() zwraca 0), czyli zawsze jako ostatni.
+- Czas pochodzi z CLOCK_MONOTONIC, więc zmiana godziny w systemie nie wpływa na symulację.
