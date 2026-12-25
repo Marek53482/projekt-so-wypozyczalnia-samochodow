@@ -6,3 +6,6 @@ cmake-build-*/
 # logi symulacji
 logs/
 *.log
+# pliki robocze symulacji
+*.fifo
+*.key

@@ -27,3 +27,6 @@ target_link_libraries(wspolne PUBLIC Threads::Threads)
 
 add_executable(wypozyczalnia src/main.cpp)
 target_link_libraries(wypozyczalnia PRIVATE wspolne)
+
+add_executable(logger src/logger.cpp)
+target_link_libraries(logger PRIVATE wspolne)

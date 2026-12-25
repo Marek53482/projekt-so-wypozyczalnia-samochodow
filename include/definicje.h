@@ -31,6 +31,14 @@ constexpr int ZNAK_KOLEJKI_ODPOWIEDZI = 'O';
 constexpr int PRAWA_IPC = 0600; // odczyt i zapis tylko dla wlasciciela
 
 /*
+ * logi
+ * procesy pisza do fifo
+ * logger przepisuje je do pliku
+ */
+constexpr const char* PLIK_FIFO = "wypozyczalnia.fifo";
+constexpr const char* PLIK_LOGU = "wypozyczalnia.log";
+
+/*
  * klasa wyzsza - wieksza wartosc
  */
 enum class KlasaAuta : int {A, B, C, D, SUV, VAN};
