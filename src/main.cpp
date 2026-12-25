@@ -1,8 +1,11 @@
 #include <iostream>
 #include <cstdlib> // EXIT_FAILURE
+#include <unistd.h> // sleep()
 
 #include "../include/bledy.h"
+#include "../include/czas.h"
 #include "../include/definicje.h"
+#include "../include/log.h"
 #include "../include/parametry.h"
 
 int main(int argc, char* argv[]) {
@@ -17,6 +20,15 @@ int main(int argc, char* argv[]) {
             std::cout << ' ' << KLASY.at(i).nazwa << '=' << p.limity.at(i);
         }
         std::cout << '\n';
+
+        // tymczasowy test logu - fifo i loggera uruchamiamy na razie recznie
+        otworz_log("START");
+        zapisz_log("przygotowania");
+        ustaw_zegar_log(teraz(), p.ms);
+        zapisz_log("poczatek dnia");
+        sleep(1);
+        zapisz_log("minela prawdziwa sekunda");
+        zamknij_log();
         return 0;
     } catch (const BladDanych& e) {
         std::cerr << "Niepoprawne dane: " << e.what() << '\n';

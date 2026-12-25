@@ -21,6 +21,8 @@ add_library(wspolne STATIC
         src/stan.cpp
         src/komunikaty.cpp
         src/parametry.cpp
+        src/czas.cpp
+        src/log.cpp
 )
 target_include_directories(wspolne PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_link_libraries(wspolne PUBLIC Threads::Threads)
