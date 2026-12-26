@@ -39,3 +39,6 @@ target_link_libraries(test_semafor PRIVATE wspolne)
 
 add_executable(test_pamiec testy/test_pamiec.cpp)
 target_link_libraries(test_pamiec PRIVATE wspolne)
+
+add_executable(test_kolejki testy/test_kolejki.cpp)
+target_link_libraries(test_kolejki PRIVATE wspolne)

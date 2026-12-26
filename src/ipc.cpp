@@ -90,3 +90,15 @@ StanWypozyczalni* dolacz_pamiec() {
 void odlacz_pamiec(StanWypozyczalni* stan) {
     sprawdz(shmdt(stan), "shmdt");
 }
+
+int utworz_kolejke(int znak) {
+    return sprawdz(msgget(klucz(znak), IPC_CREAT | IPC_EXCL | PRAWA_IPC), "msgget");
+}
+
+int otworz_kolejke(int znak) {
+    return sprawdz(msgget(klucz(znak), 0), "msgget");
+}
+
+void usun_kolejke(int msqid) {
+    sprawdz(msgctl(msqid, IPC_RMID, nullptr), "msgctl IPC_RMID");
+}
