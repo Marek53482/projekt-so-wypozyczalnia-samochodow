@@ -75,6 +75,8 @@ Kierunki komunikacji (zawsze w jedną stronę):
 - Kasa i rezerwacja nie wysyłają pytań do innych procesów, więc zawsze opróżniają kolejkę usług.
   Nie powstaje cykl oczekiwania, czyli warunek konieczny zakleszczenia.
 - Sprzątanie: shmctl/semctl/msgctl(IPC_RMID), unlink FIFO i pliku klucza.
+- Semafor zajmuje obiekt klasy Blokada: P w konstruktorze, V w destruktorze, więc zwalnia się
+  także przy wyjątku. SEM_UNDO zwalnia go, gdy proces zginie.
 
 ## 3. Czas symulacji
 
@@ -139,5 +141,6 @@ Przed startem dnia zamiast godziny jest `--:--`.
   Linie są krótsze niż PIPE_BUF, więc zapis jest niepodzielny.
 - Logger przepisuje dane do pliku wypozyczalnia.log bez zmian, a na terminalu koloruje linie
   według nazwy procesu.
-- Logger kończy się, gdy wszystkie procesy zamkną FIFO (read() zwraca 0), czyli zawsze jako ostatni.
+- Logger kończy się, gdy nikt nie ma FIFO otwartego do zapisu (read() zwraca 0). Proces startowy
+  trzyma je otwarte, aż skończą się wszystkie pozostałe procesy, więc Logger kończy się ostatni.
 - Czas pochodzi z CLOCK_MONOTONIC, więc zmiana godziny w systemie nie wpływa na symulację.
