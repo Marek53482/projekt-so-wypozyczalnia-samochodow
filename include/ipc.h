@@ -3,6 +3,8 @@
 
 #include <sys/types.h>
 
+#include "stan.h"
+
 /*
  * plik z ktorego ftok() liczy klucze
  * tworzy i usuwa go tylko proces startowy
@@ -28,5 +30,15 @@ class Blokada {
     private:
         int semid;
 };
+
+/*
+ * pamiec dzielona ze stanem wypozyczalni
+ * utworz i usun - proces startowy
+ * dolacz i odlacz - pozostale procesy
+ */
+int utworz_pamiec();
+void usun_pamiec(int shmid);
+StanWypozyczalni* dolacz_pamiec();
+void odlacz_pamiec(StanWypozyczalni* stan);
 
 #endif //PROJEKT_SO_WYPOZYCZALNIA_SAMOCHODOW_IPC_H

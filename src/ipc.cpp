@@ -3,8 +3,10 @@
 #include <cerrno>
 #include <cstdio> // std::perror
 #include <fcntl.h> // creat()
+#include <mutex>
 #include <sys/ipc.h> // ftok()
 #include <sys/sem.h> // semget() semctl() semop()
+#include <sys/shm.h> // shmget() shmat() shmdt() shmctl()
 #include <unistd.h> // close() unlink()
 
 #include "../include/bledy.h"
@@ -64,4 +66,27 @@ Blokada::~Blokada() {
     if (semop(semid, &v, 1) == -1) {
         std::perror("semop V");
     }
+}
+
+int utworz_pamiec() {
+    return sprawdz(shmget(klucz(ZNAK_PAMIECI), sizeof(StanWypozyczalni), IPC_CREAT | IPC_EXCL | PRAWA_IPC), "shmget");
+}
+
+void usun_pamiec(int shmid) {
+    sprawdz(shmctl(shmid, IPC_RMID, nullptr), "shmctl IPC_RMID");
+}
+
+StanWypozyczalni* dolacz_pamiec() {
+    const int shmid = sprawdz(shmget(klucz(ZNAK_PAMIECI), sizeof(StanWypozyczalni), 0), "shmget");
+    void* adres = shmat(shmid, nullptr, 0);
+
+    if (adres == reinterpret_cast<void*>(-1)) { // shmat zwraca adres
+        zglos_blad("shmat");
+    }
+
+    return static_cast< StanWypozyczalni* >(adres);
+}
+
+void odlacz_pamiec(StanWypozyczalni* stan) {
+    sprawdz(shmdt(stan), "shmdt");
 }

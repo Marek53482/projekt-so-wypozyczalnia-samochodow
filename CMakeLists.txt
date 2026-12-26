@@ -36,3 +36,6 @@ target_link_libraries(logger PRIVATE wspolne)
 
 add_executable(test_semafor testy/test_semafor.cpp)
 target_link_libraries(test_semafor PRIVATE wspolne)
+
+add_executable(test_pamiec testy/test_pamiec.cpp)
+target_link_libraries(test_pamiec PRIVATE wspolne)
