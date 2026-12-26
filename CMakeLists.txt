@@ -23,6 +23,7 @@ add_library(wspolne STATIC
         src/parametry.cpp
         src/czas.cpp
         src/log.cpp
+        src/ipc.cpp
 )
 target_include_directories(wspolne PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_link_libraries(wspolne PUBLIC Threads::Threads)
@@ -32,3 +33,6 @@ target_link_libraries(wypozyczalnia PRIVATE wspolne)
 
 add_executable(logger src/logger.cpp)
 target_link_libraries(logger PRIVATE wspolne)
+
+add_executable(test_semafor testy/test_semafor.cpp)
+target_link_libraries(test_semafor PRIVATE wspolne)

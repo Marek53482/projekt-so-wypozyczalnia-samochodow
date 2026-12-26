@@ -1,0 +1,67 @@
+#include "../include/ipc.h"
+
+#include <cerrno>
+#include <cstdio> // std::perror
+#include <fcntl.h> // creat()
+#include <sys/ipc.h> // ftok()
+#include <sys/sem.h> // semget() semctl() semop()
+#include <unistd.h> // close() unlink()
+
+#include "../include/bledy.h"
+#include "../include/definicje.h"
+
+/*
+ * arg semctl()
+ * system wymaga zeby program sam go zdefiniowal
+ */
+union semun {
+    int val;
+    semid_ds* buf;
+};
+
+void utworz_plik_klucza() {
+    const int fd = sprawdz(creat(PLIK_KLUCZA, PRAWA_IPC), "creat klucz");
+    sprawdz(close(fd), "close klucz");
+}
+
+void usun_plik_klucza() {
+    sprawdz(unlink(PLIK_KLUCZA), "unlink klucz");
+}
+
+key_t klucz(int znak) {
+    return sprawdz(ftok(PLIK_KLUCZA, znak), "ftok");
+}
+
+int utworz_semafor() {
+    const int semid = sprawdz(semget(klucz(ZNAK_SEMAFOROW), 1, IPC_CREAT | IPC_EXCL | PRAWA_IPC), "semget");
+    semun poczatek{};
+    poczatek.val = 1; // 1 = wolny
+    sprawdz(semctl(semid, 0, SETVAL, poczatek), "semctl SETVAL");
+
+    return semid;
+}
+
+int otworz_semafor() {
+    return sprawdz(semget(klucz(ZNAK_SEMAFOROW), 1, 0), "semget");
+}
+
+void usun_semafor(int semid) {
+    sprawdz(semctl(semid, 0, IPC_RMID), "semctl IPC_RMID");
+}
+
+Blokada::Blokada(int semid) : semid(semid) {
+    sembuf p{0, -1, SEM_UNDO};
+    int wynik;
+    do {
+        wynik = semop(semid, &p, 1);
+    } while (wynik == -1 && errno == EINTR);
+
+    sprawdz(wynik, "semop P");
+}
+
+Blokada::~Blokada() {
+    sembuf v{0, 1, SEM_UNDO};
+    if (semop(semid, &v, 1) == -1) {
+        std::perror("semop V");
+    }
+}
